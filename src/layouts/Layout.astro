@@ -11,14 +11,29 @@ interface Props {
   bilingual?: boolean;
   class?: string;
   description: string;
+  image?: string;
   keywords?: string[];
   hasDefaultLocaleRedirect?: boolean;
+  ogType?: string;
   title: string;
 }
 
-const { author, bilingual, class: className, description, keywords, hasDefaultLocaleRedirect, title } = Astro.props;
+const {
+  author,
+  bilingual,
+  class: className,
+  description,
+  image,
+  keywords,
+  hasDefaultLocaleRedirect,
+  ogType = 'website',
+  title
+} = Astro.props;
 const { resolvedLanguage } = useTranslations(Astro.url);
 const pathname = Astro.url.pathname.replace(/^(\/en|\/fr)/, '');
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(image ?? '/images/2023-DNP-logo-250x300.png', Astro.site);
+const ogLocale = resolvedLanguage === 'fr' ? 'fr_CA' : 'en_CA';
 ---
 
 <!doctype html>
@@ -29,6 +44,18 @@ const pathname = Astro.url.pathname.replace(/^(\/en|\/fr)/, '');
     <meta name="description" content={description} />
     {author && <meta name="author" content={author} />}
     {keywords && <meta name="keywords" content={keywords.join(', ')} />}
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="Douglas Neuroinformatics Platform" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content={ogLocale} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
     {
       bilingual && (
         <>
