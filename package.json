@@ -14,7 +14,7 @@
   "dependencies": {
     "@douglasneuroinformatics/libjs": "^3.1.0",
     "clsx": "^2.1.1",
-    "es-toolkit": "^1.39.8",
+    "es-toolkit": "^1.53.1",
     "tailwind-merge": "^3.3.1",
     "ts-pattern": "^5.8.0"
   },
