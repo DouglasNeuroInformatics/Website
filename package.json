@@ -27,7 +27,7 @@
     "@tailwindcss/typography": "^0.5.16",
     "@tailwindcss/vite": "^4.1.11",
     "@types/node": "22.x",
-    "astro": "^5.12.8",
+    "astro": "^7.4.7",
     "eslint": "^9.32.0",
     "mdast-util-to-string": "^4.0.0",
     "prettier": "^3.6.2",
